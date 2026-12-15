@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hotel Room Booking Form</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+        }
+
+        .container {
+            width: 400px;
+            margin: 50px auto;
+            padding: 25px;
+            background-color: white;
+            border: 2px solid black;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        h2 {
+            color: black;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: inline-block;
+            width: 130px;
+            text-align: right;
+            margin: 8px 5px;
+        }
+
+        input, select {
+            padding: 5px;
+            margin: 5px;
+            width: 180px;
+        }
+
+        textarea {
+            width: 90%;
+            height: 70px;
+            margin-top: 10px;
+        }
+
+        button {
+            margin: 10px 5px;
+            padding: 6px 12px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: lightgray;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Hotel Room Booking Form</h2>
+
+        <form action="#" method="post">
+
+            <label>Full Name:</label>
+            <input type="text" placeholder="Enter Name" required>
+            <br>
+
+            <label>Email:</label>
+            <input type="email" placeholder="Enter Email" required>
+            <br>
+
+            <label>Phone:</label>
+            <input type="tel" placeholder="Enter Phone" required>
+            <br>
+
+            <label>Check-in Date:</label>
+            <input type="date" required>
+            <br>
+
+            <label>Check-out Date:</label>
+            <input type="date" required>
+            <br>
+
+            <label>Room Type:</label>
+            <select required>
+                <option>Single Room</option>
+                <option>Double Room</option>
+                <option>Deluxe Room</option>
+                <option>Suite Room</option>
+            </select>
+            <br>
+
+            <label>Number of Guests:</label>
+            <input type="number" min="1" max="10" required>
+            <br>
+
+            <label>Special Requests:</label>
+            <br>
+
+            <textarea placeholder="Enter your special requests"></textarea>
+            <br>
+
+            <button type="submit">Book Now</button>
+            <button type="reset">Reset Form</button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
