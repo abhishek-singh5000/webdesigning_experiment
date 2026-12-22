@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+ <html lang="en">
+     <head> 
+         <meta charset="UTF-8">
+           <title>Form Validation</title> 
+        </head> 
+        <body> 
+ <form action="submit.php" method="post">
+        <p><input type="text" placeholder="Full name" required></p>  
+          <p><input type="email" placeholder="you@college.edu" required></p> 
+             <p><input type="tel" pattern="[0-9]{10}" title="Enter exactly 10 digits" placeholder="10digit mobile" required></p>
+                 <p><input type="password" minlength="6" placeholder="Min 6 characters" required></p> 
+                    <p><input type="number" min="17" max="30" placeholder="Age (17-30)" required></p> 
+                       <button type="submit">Register</button>
+                      </form>
+                     </body>
+                      </html>
