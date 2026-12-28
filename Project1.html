@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B.Tech 1st Year — Academic Timetable &amp; Lab Tracker</title>
+  <link rel="stylesheet" href="project1.css" />
+</head>
+<body>
+  <!-- Pure CSS Dark Mode Toggle Input -->
+  <input type="checkbox" id="theme-toggle" class="sr-only" aria-label="Toggle dark mode" />
+
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="container header-flex">
+        <div>
+          <p class="eyebrow">B.Tech CSE (AI &amp; ML) • Semester I</p>
+          <h1>Academic Timetable &amp; Practical Tracker</h1>
+          <p class="subtitle">ABES Engineering College • Ramanujan Block (RJ-107)</p>
+        </div>
+
+        <div class="header-right">
+          <label for="theme-toggle" class="theme-switch" title="Switch Light/Dark Theme">
+            <span class="sun-icon">Light</span>
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+            <span class="moon-icon">Dark</span>
+          </label>
+
+          <div class="meta-card">
+            <span>Student</span>
+            <strong>Abhishek Singh</strong>
+            <small>100% HTML5 &amp; CSS3 (No JS)</small>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Summary Stats -->
+      <section class="summary-grid" aria-label="Course overview">
+        <article class="stat-card">
+          <h2>5</h2>
+          <p>Core Subjects</p>
+        </article>
+        <article class="stat-card">
+          <h2>25</h2>
+          <p>Weekly Slots</p>
+        </article>
+        <article class="stat-card">
+          <h2>3</h2>
+          <p>Weekly Lab Sessions</p>
+        </article>
+        <article class="stat-card">
+          <h2>100%</h2>
+          <p>Pure CSS Interactivity</p>
+        </article>
+      </section>
+
+      <!-- Timetable Panel with Pure CSS Filters -->
+      <section class="panel timetable-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Weekly Class Timetable</h2>
+            <p class="panel-sub">Click any filter pill to highlight specific classes</p>
+          </div>
+          <span class="badge">Hover slots for details</span>
+        </div>
+
+        <!-- Hidden Radio Inputs for Pure CSS Filter -->
+        <div class="filter-bar" role="radiogroup" aria-label="Filter timetable">
+          <input type="radio" name="tt-filter" id="f-all" checked />
+          <label for="f-all">All</label>
+
+          <input type="radio" name="tt-filter" id="f-lab" />
+          <label for="f-lab">Labs</label>
+
+          <input type="radio" name="tt-filter" id="f-math" />
+          <label for="f-math">Maths-I</label>
+
+          <input type="radio" name="tt-filter" id="f-phy" />
+          <label for="f-phy">Physics</label>
+
+          <input type="radio" name="tt-filter" id="f-cs" />
+          <label for="f-cs">C++</label>
+
+          <input type="radio" name="tt-filter" id="f-ee" />
+          <label for="f-ee">Electrical</label>
+        </div>
+
+        <div class="table-wrap">
+          <table class="timetable">
+            <thead>
+              <tr>
+                <th>Day</th>
+                <th>09:00–10:00</th>
+                <th>10:00–11:00</th>
+                <th>11:15–12:15</th>
+                <th>12:15–01:15</th>
+                <th>02:00–04:00</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Mon</th>
+                <td class="slot math">Engg. Maths-I</td>
+                <td class="slot phy">Applied Physics</td>
+                <td class="slot ee">Basic Electrical Engg.</td>
+                <td class="slot uhv">AI</td>
+                <td class="slot lab">Physics Lab<br /><small>KC-305</small></td>
+              </tr>
+              <tr>
+                <th scope="row">Tue</th>
+                <td class="slot cs">C++ Fundamentals</td>
+                <td class="slot math">Engg. Maths-I</td>
+                <td class="slot env">Environment &amp; Sustainability</td>
+                <td class="slot phy">Applied Physics</td>
+                <td class="slot lab">Programming C++ Lab</td>
+              </tr>
+              <tr>
+                <th scope="row">Wed</th>
+                <td class="slot ee">Basic Electrical Engg.</td>
+                <td class="slot cs">C++ Fundamentals</td>
+                <td class="slot math">Engg. Maths-I</td>
+                <td class="slot env">Environment &amp; Sustainability</td>
+                <td class="slot lab">Electrical Lab<br /><small>RJ-Basement</small></td>
+              </tr>
+              <tr>
+                <th scope="row">Thu</th>
+                <td class="slot phy">Applied Physics</td>
+                <td class="slot uhv">AI</td>
+                <td class="slot cs">C++ Fundamentals</td>
+                <td class="slot math">Engg. Maths-I</td>
+                <td class="slot seminar">Data Science Study Group</td>
+              </tr>
+              <tr>
+                <th scope="row">Fri</th>
+                <td class="slot env">Environment &amp; Sustainability</td>
+                <td class="slot ee">Basic Electrical Engg.</td>
+                <td class="slot phy">Applied Physics</td>
+                <td class="slot cs">C++ Fundamentals</td>
+                <td class="slot sport">Sports / Volleyball</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Legend -->
+        <div class="legend" aria-label="Color legend">
+          <span><i class="dot math"></i> Maths-I</span>
+          <span><i class="dot phy"></i> Physics</span>
+          <span><i class="dot ee"></i> Electrical</span>
+          <span><i class="dot cs"></i> C++</span>
+          <span><i class="dot uhv"></i> AI</span>
+          <span><i class="dot env"></i> Environment</span>
+          <span><i class="dot lab"></i> Labs</span>
+          <span><i class="dot seminar"></i> Study Group</span>
+          <span><i class="dot sport"></i> Sports</span>
+        </div>
+      </section>
+
+      <!-- Checklist Panel -->
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Practical &amp; Theory Checklist</h2>
+            <p class="panel-sub">Click any item to toggle between Done and Pending</p>
+          </div>
+          <span class="badge">Pure CSS :checked</span>
+        </div>
+
+        <ul class="checklist">
+          <li>
+            <label>
+              <input type="checkbox" checked />
+              <span class="task-text">Applied Physics: Semiconductors &amp; Schrödinger notes</span>
+              <span class="status-tag" aria-hidden="true"></span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" checked />
+              <span class="task-text">Engineering Mathematics-I: Matrices &amp; differential equations sheet</span>
+              <span class="status-tag" aria-hidden="true"></span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" />
+              <span class="task-text">Basic Electrical Engineering: Circuit analysis notes</span>
+              <span class="status-tag" aria-hidden="true"></span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" />
+              <span class="task-text">Python Data Explorer: Pandas &amp; NumPy cleaning notebook</span>
+              <span class="status-tag" aria-hidden="true"></span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" />
+              <span class="task-text">C++ Fundamentals: Pointers &amp; Dynamic Memory Management notes</span>
+              <span class="status-tag" aria-hidden="true"></span>
+            </label>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-flex">
+        <p>Submitted for 1st-Year Web Fundamentals Practical Evaluation • ABES Engineering College</p>
+        <p class="print-hint">Tip: Press <kbd>Ctrl</kbd> + <kbd>P</kbd> to Print / Save as PDF</p>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
