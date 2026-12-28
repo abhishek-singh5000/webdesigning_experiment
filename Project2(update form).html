@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpiceBox - Food Menu</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #f8f9fa;
+      color: #1e293b;
+    }
+
+    .hidden-input {
+      position: fixed;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Navbar */
+    nav {
+      background: #1a1a2e;
+      color: #fff;
+      padding: 14px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 800;
+      color: #ff6b6b;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .nav-actions a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .nav-actions a:hover {
+      color: #ff6b6b;
+    }
+
+    .pill-btn {
+      background: #ff6b6b;
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .dark-btn {
+      background: #2b2d42;
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.62)),
+                  url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1400&q=80') center/cover;
+      height: 50vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #fff;
+      padding: 0 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 5vw, 44px);
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 17px;
+      margin-bottom: 22px;
+      color: #e2e8f0;
+    }
+
+    .hero .cta {
+      background: #ff6b6b;
+      color: #fff;
+      padding: 11px 26px;
+      border-radius: 24px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    /* Menu Section */
+    .menu-section {
+      padding: 52px 7%;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 30px;
+      margin-bottom: 20px;
+    }
+
+    /* Filter Tabs */
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .filters label {
+      padding: 8px 18px;
+      border-radius: 20px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #f-all:checked ~ .page .filters label[for="f-all"],
+    #f-meals:checked ~ .page .filters label[for="f-meals"],
+    #f-fast:checked ~ .page .filters label[for="f-fast"],
+    #f-drinks:checked ~ .page .filters label[for="f-drinks"] {
+      background: #ff6b6b;
+      color: #fff;
+      border-color: #ff6b6b;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 22px;
+    }
+
+    /* Category Filtering via Sibling Selectors */
+    #f-meals:checked ~ .page .card:not(.meals),
+    #f-fast:checked ~ .page .card:not(.fast),
+    #f-drinks:checked ~ .page .card:not(.drinks) {
+      display: none;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      padding: 16px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .price {
+      background: #ffe3e3;
+      color: #c92a2a;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .card-body p {
+      font-size: 14px;
+      color: #475569;
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .cart-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 10px;
+      border-radius: 8px;
+      background: #1a1a2e;
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .cart-btn::after {
+      content: "Add to Cart";
+    }
+
+    /* Item Selected States */
+    #item1:checked ~ .page .card-1,
+    #item2:checked ~ .page .card-2,
+    #item3:checked ~ .page .card-3,
+    #item4:checked ~ .page .card-4 {
+      border-color: #16a34a;
+    }
+
+    #item1:checked ~ .page .card-1 .cart-btn,
+    #item2:checked ~ .page .card-2 .cart-btn,
+    #item3:checked ~ .page .card-3 .cart-btn,
+    #item4:checked ~ .page .card-4 .cart-btn {
+      background: #16a34a;
+    }
+
+    #item1:checked ~ .page .card-1 .cart-btn::after,
+    #item2:checked ~ .page .card-2 .cart-btn::after,
+    #item3:checked ~ .page .card-3 .cart-btn::after,
+    #item4:checked ~ .page .card-4 .cart-btn::after {
+      content: "Added to Cart ✓";
+    }
+
+    /* Checkout Drawer / Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+      z-index: 999;
+    }
+
+    #modal-open:checked ~ .page .modal-backdrop {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fff;
+      color: #1e293b;
+      width: min(430px, 100%);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .close-btn {
+      font-size: 24px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .selected-list {
+      list-style: none;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+
+    .selected-list li {
+      display: none;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    #item1:checked ~ .page .sel-1,
+    #item2:checked ~ .page .sel-2,
+    #item3:checked ~ .page .sel-3,
+    #item4:checked ~ .page .sel-4 {
+      display: flex;
+    }
+
+    .modal-card input,
+    .modal-card textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .confirm-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: #16a34a;
+      color: #fff;
+      padding: 11px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .order-success {
+      display: none;
+      margin-top: 12px;
+      padding: 10px;
+      border-radius: 8px;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    #order-done:checked ~ .page .order-success {
+      display: block;
+    }
+
+    /* Pure CSS Dark Mode */
+    #dark-mode:checked ~ .page {
+      background: #0f172a;
+      color: #f1f5f9;
+    }
+
+    #dark-mode:checked ~ .page .card,
+    #dark-mode:checked ~ .page .modal-card,
+    #dark-mode:checked ~ .page .filters label {
+      background: #1e293b;
+      color: #f1f5f9;
+      border-color: #334155;
+    }
+
+    #dark-mode:checked ~ .page .card-body p {
+      color: #cbd5e1;
+    }
+
+    footer {
+      background: #1a1a2e;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 20px;
+      margin-top: 36px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <!-- State Inputs (Must be siblings of .page for CSS ~ selectors) -->
+  <input type="radio" name="filter" id="f-all" class="hidden-input" checked />
+  <input type="radio" name="filter" id="f-meals" class="hidden-input" />
+  <input type="radio" name="filter" id="f-fast" class="hidden-input" />
+  <input type="radio" name="filter" id="f-drinks" class="hidden-input" />
+
+  <input type="checkbox" id="item1" class="hidden-input" />
+  <input type="checkbox" id="item2" class="hidden-input" />
+  <input type="checkbox" id="item3" class="hidden-input" />
+  <input type="checkbox" id="item4" class="hidden-input" />
+
+  <input type="checkbox" id="modal-open" class="hidden-input" />
+  <input type="checkbox" id="order-done" class="hidden-input" />
+  <input type="checkbox" id="dark-mode" class="hidden-input" />
+
+  <div class="page">
+    <nav>
+      <div class="logo">SpiceBox</div>
+      <div class="nav-actions">
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#contact">Contact</a>
+        <label for="dark-mode" class="dark-btn">Dark / Light</label>
+        <label for="modal-open" class="pill-btn">View Cart &amp; Order</label>
+      </div>
+    </nav>
+
+    <section class="hero" id="home">
+      <h1>Fresh &amp; Hot Food Delivered</h1>
+      <p>Apne favourite dishes select karo aur bina JavaScript ke order preview dekho.</p>
+      <a href="#menu" class="cta">Explore Menu</a>
+    </section>
+
+    <section class="menu-section" id="menu">
+      <h2 class="section-title">Popular Dishes</h2>
+
+      <div class="filters">
+        <label for="f-all">All</label>
+        <label for="f-meals">Meals</label>
+        <label for="f-fast">Fast Food</label>
+        <label for="f-drinks">Drinks</label>
+      </div>
+
+      <div class="menu-grid">
+        <article class="card meals card-1">
+          <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80" alt="Chicken Biryani" />
+          <div class="card-body">
+            <div class="card-top">
+              <h3>Chicken Biryani</h3>
+              <span class="price">₹220</span>
+            </div>
+            <p>Aromatic basmati rice slow-cooked with tender chicken and rich spices.</p>
+            <label for="item1" class="cart-btn"></label>
+          </div>
+        </article>
+
+        <article class="card fast card-2">
+          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80" alt="Farmhouse Pizza" />
+          <div class="card-body">
+            <div class="card-top">
+              <h3>Farmhouse Pizza</h3>
+              <span class="price">₹299</span>
+            </div>
+            <p>Crispy crust topped with melted mozzarella, capsicum, onion, and olives.</p>
+            <label for="item2" class="cart-btn"></label>
+          </div>
+        </article>
+
+        <article class="card fast card-3">
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" alt="Crispy Burger" />
+          <div class="card-body">
+            <div class="card-top">
+              <h3>Crispy Burger</h3>
+              <span class="price">₹149</span>
+            </div>
+            <p>Crunchy patty layered with fresh lettuce, cheese slice, and spicy mayo.</p>
+            <label for="item3" class="cart-btn"></label>
+          </div>
+        </article>
+
+        <article class="card drinks card-4">
+          <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=600&q=80" alt="Cold Coffee" />
+          <div class="card-body">
+            <div class="card-top">
+              <h3>Cold Coffee</h3>
+              <span class="price">₹110</span>
+            </div>
+            <p>Thick creamy cold coffee topped with chocolate syrup and ice cubes.</p>
+            <label for="item4" class="cart-btn"></label>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="modal-backdrop">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3>Selected Items</h3>
+          <label for="modal-open" class="close-btn">&times;</label>
+        </div>
+
+        <ul class="selected-list">
+          <li class="sel-1"><span>Chicken Biryani</span><strong>₹220</strong></li>
+          <li class="sel-2"><span>Farmhouse Pizza</span><strong>₹299</strong></li>
+          <li class="sel-3"><span>Crispy Burger</span><strong>₹149</strong></li>
+          <li class="sel-4"><span>Cold Coffee</span><strong>₹110</strong></li>
+        </ul>
+
+        <input type="text" placeholder="Your Name" />
+        <input type="tel" placeholder="Mobile Number" />
+        <textarea rows="2" placeholder="Delivery Address"></textarea>
+        <label for="order-done" class="confirm-btn">Place Order (CSS Preview)</label>
+
+        <div class="order-success">Order placed! (Demo preview without JavaScript)</div>
+      </div>
+    </div>
+
+    <footer id="contact">
+      <p>&copy; 2026 SpiceBox. Pure HTML5 &amp; CSS3 Working Version.</p>
+    </footer>
+  </div>
+</body>
+</html>
