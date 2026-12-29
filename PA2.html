@@ -1,0 +1,152 @@
+<html>
+<head>
+    <title>Faculty Information</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f5f4f7;
+            color: #333;
+            padding: 40px 20px;
+        }
+        .page-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #1a2a3a;
+        }
+        .faculty-container {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: stretch;
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .faculty-card {
+            background-color: #f4f4f7;
+            width: 260px;
+            padding: 25px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);      
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+     .faculty-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+        .faculty-photo {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 3px solid #0056b3;
+        }
+        .faculty-name {
+            font-size: 1.2rem;
+            color: #b6631f;
+            margin-bottom: 5px;
+        }
+        .faculty-designation {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #0056b3;
+            margin-bottom: 4px;
+        }
+
+        .faculty-department {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .faculty-email {
+            font-size: 0.85rem;
+            color: #444;
+            margin-bottom: 20px;
+            word-break: break-all;
+        }
+        .know-more-btn {
+            display: inline-block;
+            padding: 10px 22px;
+            background-color: #0056b3;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-radius: 6px;
+            transition: background-color 0.3s ease;
+        }
+
+        .know-more-btn:hover {
+            background-color: #003d82;
+        }
+        h1 {
+            background-color: #203a55;
+            color: #ffffff;
+            padding: 15px 0;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h1 class="page-title">Our Faculty Members</h1>
+    <div class="faculty-container">
+        <div class="faculty-card">
+            <img src="https://t3.ftcdn.net/jpg/01/90/54/30/360_F_190543073_bz6SjkIIx6tEWOquw9oPECIzrPfJtwhL.jpg
+            " alt="faculty-photo" class="faculty-photo">
+            <div class="faculty-info">
+                <h2 class="faculty-name">Dr. Rajesh Sharma</h2>
+                <p class="faculty-designation">Professor &amp; HOD</p>
+                <p class="faculty-department">Computer Science &amp; Engineering</p>
+                <p class="faculty-email">rajesh.sharma@college.edu.in</p>
+            </div>
+            <a href="#" class="know-more-btn">Know More</a>
+        </div>
+
+        <div class="faculty-card">
+            <img src="https://thumbs.dreamstime.com/b/female-university-professor-looking-camera-holding-journal-writing-classroom-155809447.jpg" alt="faculty-photo" class="faculty-photo">
+            <div class="faculty-info">
+                <h2 class="faculty-name">Prof. Ananya Verma</h2>
+                <p class="faculty-designation">Associate Professor</p>
+                <p class="faculty-department">Information Technology</p>
+                <p class="faculty-email">ananya.verma@college.edu.in</p>
+            </div>
+            <a href="#" class="know-more-btn">Know More</a>
+        </div>
+
+        <div class="faculty-card">
+            <img src="https://media.istockphoto.com/id/1353373018/photo/portrait-of-male-university-or-college-tutor-outdoors-with-modern-campus-building-in.jpg?s=612x612&w=0&k=20&c=J10zyMr931zGgjG8qY8zWJfoRatdc0josYo6zp5-qUk=" alt="faculty-photo" class="faculty-photo">
+            <div class="faculty-info">
+                <h2 class="faculty-name">Dr. Vikram Nair</h2>
+                <p class="faculty-designation">Assistant Professor</p>
+                <p class="faculty-department">Electronics &amp; Communication</p>
+                <p class="faculty-email">vikram.nair@college.edu.in</p>
+            </div>
+            <a href="#" class="know-more-btn">Know More</a>
+        </div>
+
+        <div class="faculty-card">
+            <img src="https://img.magnific.com/free-photo/front-view-young-beautiful-lady-white-t-shirt-black-jeans-coat-holding-green-book-pen-smiling-white_140725-18658.jpg?semt=ais_hybrid&w=740&q=80" alt="faculty-photo" class="faculty-photo">
+            <div class="faculty-info">
+                <h2 class="faculty-name">Dr. Priya Deshmukh</h2>
+                <p class="faculty-designation">Assistant Professor</p>
+                <p class="faculty-department">Data Science &amp; AI</p>
+                <p class="faculty-email">priya.deshmukh@college.edu.in</p>
+            </div>
+            <a href="#" class="know-more-btn">Know More</a>
+        </div>
+    </div>
+</body>
+</html>
